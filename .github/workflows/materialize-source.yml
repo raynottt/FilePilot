@@ -20,10 +20,16 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Reassemble, validate and extract source
+      - name: Verify source chunks, reassemble and extract
         shell: bash
         run: |
           set -euo pipefail
+          printf '%s  %s\n' \
+            "bf7110d47abcd34986faa61f0efea9d9b5d3e1e96471009d4cbcf968d8a2a8d3" "source-parts/part-00.b64" \
+            "6eb53b17ffafa2039931f6a1ea8b31aaab4eb210b76d49bf7fc493a355e46398" "source-parts/part-01.b64" \
+            "90f7fc4785e33cd67e527fa64d00f7ba67586931fcab087101bcfb24f314dde7" "source-parts/part-02.b64" \
+            "bbf1730a355a9b3c83d4ecc3286bfbe4fdcb2f7b40f51349ba2318726779c37a" "source-parts/part-03.b64" \
+            "f09a9849ec0419fb26dd0decfe6d104ae0e96cb1f0868b7340b38c1880e186c2" "source-parts/part-04.b64" | sha256sum -c -
           cat source-parts/part-*.b64 | base64 --decode > /tmp/filepilot-source.tar.xz
           tar -tJf /tmp/filepilot-source.tar.xz >/dev/null
           mkdir -p /tmp/filepilot-source
