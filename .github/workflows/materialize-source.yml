@@ -37,6 +37,8 @@ jobs:
           test -s /tmp/filepilot-source/FilePilot/main.py
           test -s /tmp/filepilot-source/FilePilot/renamer_core.py
           test -s /tmp/filepilot-source/FilePilot/test_core.py
+          # The connected GitHub app lacks the Workflows permission, so CI is kept in the source archive for manual installation.
+          rm -f /tmp/filepilot-source/FilePilot/.github/workflows/ci.yml
           cp -a /tmp/filepilot-source/FilePilot/. .
           rm -rf source-parts
           rm -f FilePilot-0.1.0-source.tar.xz
