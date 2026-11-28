@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="30" viewBox="0 0 120 30" role="img" aria-label="Core test suite">
+  <rect width="120" height="30" rx="7" fill="#354b51"/>
+  <path d="M10 15l4 4 8-9" fill="none" stroke="#9ae0c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="31" y="19.5" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#fff">CORE TEST SUITE</text>
+</svg>

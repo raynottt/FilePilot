@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="30" viewBox="0 0 90 30" role="img" aria-label="MIT License">
+  <rect width="90" height="30" rx="7" fill="#384a53"/>
+  <path d="M12 10h9v10h-9zM14 8h9" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="31" y="19.5" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#fff">MIT LICENSE</text>
+</svg>
