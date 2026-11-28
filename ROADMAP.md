@@ -1,56 +1,90 @@
 # FilePilot Roadmap
 
-This is a direction, not a promise of dates. Python remains the reference implementation until a Rust replacement proves behavioural parity.
+This roadmap describes direction, not promises or release dates. Items may change as the project gains users and test coverage. The Python core remains the source of truth until a replacement proves behavioural parity.
 
-## 0.1.x — Reliability
-- [x] Public source structure, MIT license and AI-assisted development disclosure.
-- [x] Durable transaction manifest and startup recovery for interrupted rename operations.
-- [ ] Validate Windows 10/11 packaging on clean machines.
-- [ ] Add Qt worker/startup recovery integration tests.
-- [ ] Add Windows tests for Unicode names, long paths, locked files, permissions and large batches.
-- [ ] Improve backup inspection, retention and guided recovery.
-- [ ] Expand rename selectors beyond numeric filename stems.
+## Current baseline — 0.1.0
 
-## Rust migration — gradual, core first
+- [x] Publish a clean source repository with an MIT license.
+- [x] Document the current scope and limitations.
+- [x] Separate runtime, development and build dependencies.
+- [x] Add CI for core tests and supported Python versions.
+- [x] Persist an operation manifest before bulk rename/Undo operations.
+- [x] Recover interrupted rename transactions on the next launch.
+- [ ] Validate the packaged application on clean Windows 10/11 machines.
 
-### 1. Specify the engine contract
-- Freeze behaviour for scanning, natural sorting, planning, conflict detection, backups, Undo, recovery and CBZ.
-- Create shared golden fixtures for Python and Rust.
-- Define versioned request/result structures and structured errors.
-- Benchmark realistic directories before choosing what to port.
+## Near-term: reliability and usability
 
-### 2. Build a standalone Rust core
-- Create `rust/filepilot-core/`.
-- Port pure logic first: natural sorting, numeric token parsing, plan generation and filename validation.
-- Add property-based tests for deterministic plans, uniqueness and conflict rejection.
-- Keep filesystem mutation behind a narrow transaction API.
+- [ ] Add integration tests for the Qt worker lifecycle and startup recovery UI.
+- [ ] Add a Windows CI job that builds the PyInstaller executable and uploads it as a workflow artifact.
+- [ ] Add test coverage for long paths, Unicode filenames, locked files, permission errors and large batches on Windows.
+- [ ] Add a backup retention/inspection screen with disk-space estimates and explicit cleanup controls.
+- [ ] Improve restore-from-backup UX and provide a guided recovery view when automatic recovery cannot safely proceed.
+- [ ] Expand rename rules beyond numeric filename stems: literal/pattern matching, prefix/suffix operations and extension-aware filters.
+- [ ] Add dry-run/exportable plans and reusable rename profiles.
+- [ ] Add optional batch move/organize actions only after their conflict and rollback semantics are specified and tested.
 
-### 3. Integrate Rust with Python
-- Expose the crate with PyO3 and build wheels with maturin.
-- Keep a Python fallback during migration.
-- Run parity tests against the same fixture corpus.
-- Validate Windows wheels across supported Python versions and architectures.
+## Architecture: prepare the Rust boundary
 
-### 4. Port safety-critical operations
-- Transaction staging/finalization and crash recovery.
-- SHA-256 backup manifests and safe restore.
-- Undo history reconciliation.
-- CBZ creation and CRC verification.
-- Run destructive tests only against disposable directories.
+Before writing Rust, stabilise the engine contract while the Python implementation is still authoritative:
 
-### 5. Make Rust the default
-- Require parity and clean Windows release builds.
-- Switch the default backend only after test and benchmark evidence supports it.
-- Keep Python fallback for at least one transition release.
-- Remove duplicated Python core only after migration notes and fallback period are complete.
+1. Extract a documented, UI-independent core API: scan, plan, validate, execute, recover, backup, restore and archive.
+2. Define versioned request/result structures with explicit path, conflict, warning and progress fields.
+3. Add golden fixtures for representative filenames, version suffixes, collisions, swaps, Unicode and rollback scenarios.
+4. Benchmark realistic workloads (thousands and tens of thousands of files) to identify whether Rust provides a meaningful benefit.
+5. Keep filesystem mutation behind a narrow transaction interface. The UI must never implement rename or rollback logic itself.
 
-## Longer term
-- General file selectors, reusable profiles and exportable plans.
-- Batch move/organize actions with preview, backup and rollback.
-- Duplicate detection using hashes and explicit confirmation.
-- Additional archive formats, localization and accessibility improvements.
+## Rust migration plan
 
-## Non-goals for the first release
+The intended first Rust milestone is a **Rust core with the existing PySide6 UI retained**, not an immediate rewrite of the whole desktop application.
+
+### Phase 1 — specification and parity fixtures
+
+- [ ] Freeze documented behaviour for current rename modes, natural sorting, conflict detection, backup manifests, Undo and CBZ creation.
+- [ ] Build fixture-driven tests that can run against both Python and Rust implementations.
+- [ ] Define a versioned, language-neutral data contract (initially JSON-compatible structs).
+- [ ] Capture baseline timings and memory use for representative collections.
+
+### Phase 2 — standalone Rust crate
+
+- [ ] Create `rust/filepilot-core/` as a Rust library crate.
+- [ ] Implement pure logic first: natural sort keys, numeric token parsing, rename planning and filename validation.
+- [ ] Add property-based tests for uniqueness, deterministic plans and invalid target rejection.
+- [ ] Implement filesystem operations only after pure planning reaches parity with Python.
+- [ ] Use explicit error types and structured operation events rather than UI-specific strings.
+
+### Phase 3 — Python integration
+
+- [ ] Expose the Rust core through PyO3 and build wheels with maturin.
+- [ ] Keep Python fallback mode available during the migration.
+- [ ] Add parity tests that compare Python and Rust plans and results on the same fixture corpus.
+- [ ] Build and test Windows wheels for every supported Python version/architecture before enabling the Rust backend by default.
+
+### Phase 4 — migrate safety-critical operations
+
+- [ ] Port transaction staging/finalization and crash recovery.
+- [ ] Port backup manifests, SHA-256 verification and safe restore.
+- [ ] Port Undo history reconciliation.
+- [ ] Port CBZ creation and CRC validation.
+- [ ] Run destructive-operation tests against disposable directories on Windows and Linux.
+
+### Phase 5 — make Rust the default core
+
+- [ ] Require full parity for supported operations and a clean Windows release build.
+- [ ] Make Rust the default backend only after test and benchmark evidence supports the change.
+- [ ] Keep the Python fallback for at least one transition release.
+- [ ] Remove duplicated Python core logic only after the fallback period and migration notes are complete.
+
+## Longer-term ideas
+
+- [ ] More general file selectors and reusable batch-operation pipelines.
+- [ ] Organize files into folders using previewable rules.
+- [ ] Duplicate detection using hashes, with explicit user confirmation before any destructive action.
+- [ ] Additional archive formats and archive inspection.
+- [ ] Optional plug-in interface for future operations.
+- [ ] Localization and accessibility improvements.
+
+## Non-goals for the first public release
+
 - Cloud processing or uploading user files.
-- Silent background changes without confirmation.
-- Rewriting the entire UI in Rust before the core contract is stable.
+- An automatic background organiser that changes files without confirmation.
+- Rewriting the UI in Rust before the core contract and parity suite are stable.
