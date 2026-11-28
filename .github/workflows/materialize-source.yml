@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "FilePilot-0.1.0-source.tar.xz"
+      - "source-parts/**"
+      - ".github/workflows/materialize-source.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -18,24 +20,31 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Extract and validate source tree
+      - name: Reassemble, validate and extract source
         shell: bash
         run: |
           set -euo pipefail
+          cat source-parts/part-*.b64 | base64 --decode > /tmp/filepilot-source.tar.xz
+          tar -tJf /tmp/filepilot-source.tar.xz >/dev/null
           mkdir -p /tmp/filepilot-source
-          tar -xJf FilePilot-0.1.0-source.tar.xz -C /tmp/filepilot-source
+          tar -xJf /tmp/filepilot-source.tar.xz -C /tmp/filepilot-source
           test -s /tmp/filepilot-source/FilePilot/main.py
           test -s /tmp/filepilot-source/FilePilot/renamer_core.py
           test -s /tmp/filepilot-source/FilePilot/test_core.py
           cp -a /tmp/filepilot-source/FilePilot/. .
+          rm -rf source-parts
           rm -f FilePilot-0.1.0-source.tar.xz
 
-      - name: Commit application source
+      - name: Commit complete application source
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes detected."
+            exit 0
+          fi
           git commit -m "Publish complete FilePilot source tree"
           git push
