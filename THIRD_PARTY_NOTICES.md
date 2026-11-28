@@ -6,7 +6,7 @@ The project declares the following direct packages in its dependency files. Vers
 
 | Component | Where it is used | License / terms |
 | --- | --- | --- |
-| [PySide6](https://doc.qt.io/qtforpython-6/) | Runtime desktop UI; `requirements.txt` | Qt for Python is offered under LGPLv3/GPLv3 and commercial licensing. Check the license applying to the exact distribution and the Qt modules you use. |
+| [PySide6](https://pypi.org/project/PySide6/) | Runtime desktop UI; `requirements.txt` | PySide6 wheels are marked LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only; Qt also offers commercial licensing. Review the selected license and the terms for the exact Qt modules you use. See the [Qt for Python licensing overview](https://doc.qt.io/qtforpython-6/) and [Qt licensing details](https://doc.qt.io/qt-6/licensing.html). |
 | [PyInstaller](https://pyinstaller.org/en/stable/license.html) | Optional Windows executable packaging; `requirements-build.txt` | GPLv2 with a bootloader exception; selected files use Apache-2.0. See the upstream license page and source `COPYING.txt`. |
 | [pytest](https://pytest.org/en/latest/license.html) | Optional test tooling; `requirements-dev.txt` | MIT |
 | [Ruff](https://github.com/astral-sh/ruff/blob/main/LICENSE) | Optional lint tooling; `requirements-dev.txt` | MIT |
