@@ -1,0 +1,41 @@
+name: Materialize full source tree
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "FilePilot-0.1.0-source.tar.xz"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Extract and validate source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/filepilot-source
+          tar -xJf FilePilot-0.1.0-source.tar.xz -C /tmp/filepilot-source
+          test -s /tmp/filepilot-source/FilePilot/main.py
+          test -s /tmp/filepilot-source/FilePilot/renamer_core.py
+          test -s /tmp/filepilot-source/FilePilot/test_core.py
+          cp -a /tmp/filepilot-source/FilePilot/. .
+          rm -f FilePilot-0.1.0-source.tar.xz
+
+      - name: Commit application source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish complete FilePilot source tree"
+          git push
