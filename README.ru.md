@@ -7,11 +7,15 @@
 </p>
 
 <p align="center">
-  <img src="docs/badges/windows.svg" alt="Windows 10 и 11" />
-  <img src="docs/badges/python.svg" alt="Python 3.10+" />
-  <img src="docs/badges/pyside.svg" alt="PySide6" />
-  <img src="docs/badges/mit.svg" alt="Лицензия MIT" />
-  <img src="docs/badges/local.svg" alt="Локальная работа" />
+  <img src="docs/badges/windows.svg" alt="Windows 10 и 11" width="147" height="32" />
+  <img src="docs/badges/python.svg" alt="Python 3.10+" width="130" height="32" />
+  <img src="docs/badges/pyside.svg" alt="PySide6" width="113" height="32" />
+  <img src="docs/badges/core.svg" alt="Тесты ядра" width="118" height="32" />
+</p>
+<p align="center">
+  <img src="docs/badges/mit.svg" alt="Лицензия MIT" width="116" height="32" />
+  <img src="docs/badges/local.svg" alt="Локальная работа" width="116" height="32" />
+  <img src="docs/badges/source.svg" alt="Сборка из исходников" width="156" height="32" />
 </p>
 
 # FilePilot
@@ -120,6 +124,9 @@ FilePilot/
 │   ├── ARCHITECTURE.md      # границы модулей и жизненный цикл транзакций
 │   ├── SAFETY.md            # защита и ограничения работы с данными
 │   └── badges/              # локальные SVG-бейджи для README
+├── ACCESSIBILITY.md         # доступность интерфейса и обратная связь
+├── CODE_OF_CONDUCT.md       # правила сообщества
+├── THIRD_PARTY_NOTICES.md   # лицензии зависимостей
 ├── .github/workflows/ci.yml # автоматические проверки и тесты ядра
 ├── pyproject.toml           # метаданные и настройки инструментов
 ├── requirements*.txt        # runtime, build и dev-зависимости
@@ -140,6 +147,9 @@ FilePilot/
 - [Участие в разработке](CONTRIBUTING.md)
 - [Политика безопасности](SECURITY.md)
 - [Раскрытие информации об AI-assisted разработке](AI_DISCLOSURE.md)
+- [Доступность интерфейса](ACCESSIBILITY.md)
+- [Правила сообщества](CODE_OF_CONDUCT.md)
+- [Уведомления о сторонних компонентах](THIRD_PARTY_NOTICES.md)
 - [История изменений](CHANGELOG.md)
 
 ## Приватность

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="155" height="30" viewBox="0 0 155 30" role="img" aria-label="Windows 10 and 11">
-  <rect width="155" height="30" rx="7" fill="#193f55"/>
-  <path d="M10 8.5l7-1v6.7h-7zm8.5-1.2l8-1.1v8h-8zm-8.5 8.3h7v6.7l-7-1zm8.5 0h8v8l-8-1.1z" fill="#d5fbff"/>
-  <text x="37" y="19.5" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#fff">WINDOWS 10 / 11</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="147" height="32" viewBox="0 0 147 32" role="img" aria-label="Windows 10 and 11">
+  <rect width="147" height="32" rx="8" fill="#193f55"/>
+  <path d="M10 9l7-1v6.5h-7zm8.5-1.2l8-1.1v7.8h-8zm-8.5 8h7v6.5l-7-1zm8.5 0h8v7.8l-8-1.1z" fill="#d5fbff"/>
+  <text x="37" y="20.5" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing=".15" fill="#fff">WINDOWS 10 / 11</text>
 </svg>

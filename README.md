@@ -7,11 +7,15 @@
 </p>
 
 <p align="center">
-  <img src="docs/badges/windows.svg" alt="Windows 10 and 11" />
-  <img src="docs/badges/python.svg" alt="Python 3.10+" />
-  <img src="docs/badges/pyside.svg" alt="PySide6" />
-  <img src="docs/badges/mit.svg" alt="MIT License" />
-  <img src="docs/badges/local.svg" alt="Local first" />
+  <img src="docs/badges/windows.svg" alt="Windows 10 and 11" width="147" height="32" />
+  <img src="docs/badges/python.svg" alt="Python 3.10+" width="130" height="32" />
+  <img src="docs/badges/pyside.svg" alt="PySide6" width="113" height="32" />
+  <img src="docs/badges/core.svg" alt="Core test suite" width="118" height="32" />
+</p>
+<p align="center">
+  <img src="docs/badges/mit.svg" alt="MIT License" width="116" height="32" />
+  <img src="docs/badges/local.svg" alt="Local first" width="116" height="32" />
+  <img src="docs/badges/source.svg" alt="Build from source" width="156" height="32" />
 </p>
 
 # FilePilot
@@ -120,6 +124,9 @@ FilePilot/
 │   ├── ARCHITECTURE.md      # module boundaries and transaction lifecycle
 │   ├── SAFETY.md            # safeguards and data-handling limitations
 │   └── badges/              # locally stored README badge artwork
+├── ACCESSIBILITY.md         # accessibility status and feedback
+├── CODE_OF_CONDUCT.md       # community standards
+├── THIRD_PARTY_NOTICES.md   # dependency license notes
 ├── .github/workflows/ci.yml # source checks and core tests
 ├── pyproject.toml           # project metadata and tool configuration
 ├── requirements*.txt        # runtime, build and development dependencies
@@ -140,6 +147,9 @@ The compact two-module application structure is intentional for the first source
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 - [AI-assisted development disclosure](AI_DISCLOSURE.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
 - [Changelog](CHANGELOG.md)
 
 ## Privacy
